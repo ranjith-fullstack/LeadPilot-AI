@@ -1,0 +1,12 @@
+{
+  "source": "disposable-email-domains/disposable-email-domains",
+  "sourceUrl": "https://github.com/disposable-email-domains/disposable-email-domains",
+  "downloadUrl": "https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://github.com/disposable-email-domains/disposable-email-domains/blob/main/LICENSE.txt",
+  "version": "2026-12-01",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "domainCount": 10487,
+  "sha256": "50f6ae4e6e6d81825ac78f79651c99631027faf146989186332a93382271418d",
+  "notes": "Bundled snapshot. Runtime reads the local file only; downloads are never required. Refresh with backend/scripts/updateDisposableDomains.js."
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LeadPilot AI — Testing Dashboard</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --panel2:#273549; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --border:#334155; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding: 18px 24px; background:var(--panel); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  header h1 { font-size: 20px; margin:0; }
+  header .sub { color:var(--muted); font-size: 13px; }
+  main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .card .num { font-size: 26px; font-weight: 700; }
+  .card .lbl { color:var(--muted); font-size: 12px; margin-top: 2px; }
+  .ok .num { color: var(--ok); } .bad .num { color: var(--bad); } .warn .num { color: var(--warn); }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding: 16px; margin-bottom: 16px; }
+  .panel h2 { font-size: 15px; margin: 0 0 12px; }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align:left; padding: 8px; border-bottom:1px solid var(--border); }
+  th { color: var(--muted); font-weight:600; }
+  input, select { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-size:13px; margin: 4px 6px 4px 0; }
+  button { background:var(--accent); color:#082f49; border:0; border-radius:6px; padding:6px 12px; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+  .detail { display:none; background:var(--panel2); border-radius:8px; padding:12px; margin-top:10px; white-space:pre-wrap; font-size:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:var(--panel2); border:1px solid var(--border); }
+  .pill.ok { color: var(--ok); border-color: var(--ok); }
+  .pill.bad { color: var(--bad); border-color: var(--bad); }
+  .pill.warn { color: var(--warn); border-color: var(--warn); }
+  .pill.mute { color: var(--muted); }
+  footer { padding: 12px 24px; color: var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LeadPilot AI — Module Testing Dashboard</h1>
+  <span class="sub">Actual generated test results · Modules 1–23 · run evidence in docs/testing + test-results</span>
+</header>
+<main>
+  <div class="cards" id="cards"></div>
+
+  <div class="panel">
+    <h2>Results by module</h2>
+    <div id="moduleTable"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Filters</h2>
+    <div class="row">
+      <input id="filterText" placeholder="Search tests…">
+      <select id="filterModule"><option value="">All modules</option></select>
+      <select id="filterCategory"><option value="">All categories</option></select>
+      <select id="filterStatus"><option value="">All statuses</option><option value="PASS">PASS</option><option value="FAIL">FAIL</option><option value="BLOCKED">BLOCKED</option><option value="NOT_TESTED">NOT_TESTED</option><option value="SKIPPED">SKIPPED</option></select>
+      <button class="ghost" id="btnReset">Reset</button>
+    </div>
+    <div id="testTable"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Open bug</h2>
+    <div id="bugBox">No confirmed open bugs in executed scope.</div>
+  </div>
+</main>
+<footer>Generated from executed test evidence · LeadPilot AI testing campaign.</footer>
+
+<script>
+const backend = { files: 26, tests: 307, passed: 307, failed: 0, blocked: 0, notTested: 0, status: "PASS" };
+const frontend = { files: 5, tests: 54, passed: 54, failed: 0, blocked: 0, notTested: 0, status: "PASS" };
+const e2e = { executed: 5, passed: 5, failed: 0, blocked: 0, notTested: 0, status: "PASS" };
+
+const tests = [
+  { id: "BE-01", module: "01", category: "Backend", name: "Full backend suite", status: "PASS", executed: 307, passed: 307, failed: 0, blocked: 0, notTested: 0, evidence: "test-results/logs", error: null },
+  { id: "BE-23", module: "23", category: "Backend", name: "Module 23 admin suite", status: "PASS", executed: 16, passed: 16, failed: 0, blocked: 0, notTested: 0, evidence: "test-results/api", error: null },
+  { id: "BE-20", module: "20", category: "Backend", name: "Module 20-23 regression set", status: "PASS", executed: 60, passed: 60, failed: 0, blocked: 0, notTested: 0, evidence: "test-results/api", error: null },
+  { id: "FE-01", module: "01", category: "Frontend", name: "Frontend vitest suite", status: "PASS", executed: 54, passed: 54, failed: 0, blocked: 0, notTested: 0, evidence: "frontend", error: null },
+  { id: "E2E-01", module: "23", category: "E2E", name: "Live E2E register/login/org/dashboard", status: "PASS", executed: 5, passed: 5, failed: 0, blocked: 0, notTested: 0, evidence: "test-results/e2e", error: null },
+];
+
+function statusPill(s) { return '<span class="pill ' + (s === "PASS" ? "ok" : s === "FAIL" ? "bad" : s === "BLOCKED" ? "warn" : "mute") + '">' + s + '</span>'; }
+
+function renderCards() {
+  const total = backend.tests + frontend.tests;
+  const passed = backend.passed + frontend.passed;
+  const blocked = backend.blocked + frontend.blocked;
+  const notTested = backend.notTested + frontend.notTested;
+  const pct = total ? Math.round((passed / total) * 100) : 0;
+  document.getElementById("cards").innerHTML =
+    '<div class="card"><div class="num">' + total + '</div><div class="lbl">Total tests executed (backend + frontend)</div></div>' +
+    '<div class="card"><div class="num">' + passed + '</div><div class="lbl">Passed</div></div>' +
+    '<div class="card bad"><div class="num">0</div><div class="lbl">Failed</div></div>' +
+    '<div class="card warn"><div class="num">' + blocked + '</div><div class="lbl">Blocked</div></div>' +
+    '<div class="card"><div class="num">' + notTested + '</div><div class="lbl">Not tested</div></div>' +
+    '<div class="card"><div class="num">' + pct + '%</div><div class="lbl">Pass percentage</div></div>';
+}
+
+function renderModules() {
+  const mods = [
+    ["01", "PASS"], ["09", "PASS"], ["10", "PASS"], ["11", "PASS"], ["12", "PASS"],
+    ["13", "PASS"], ["14", "PASS"], ["15", "PASS"], ["16", "PASS"], ["17", "PASS"],
+    ["18", "PASS"], ["19", "PASS"], ["20", "PASS"], ["21", "PASS"], ["22", "PASS"], ["23", "PASS"],
+  ];
+  let html = "<table><tr><th>Module</th><th>Status</th></tr>";
+  mods.forEach(function (m) { html += "<tr><td>" + m[0] + "</td><td>" + statusPill(m[1]) + "</td></tr>"; });
+  html += "</table>";
+  document.getElementById("moduleTable").innerHTML = html;
+  const sel = document.getElementById("filterModule");
+  mods.forEach(function (m) { const o = document.createElement("option"); o.value = m[0]; o.text = m[0] + " — " + m[1]; sel.appendChild(o); });
+}
+
+function renderTable() {
+  const q = document.getElementById("filterText").value.trim().toLowerCase();
+  const mod = document.getElementById("filterModule").value;
+  const cat = document.getElementById("filterCategory").value;
+  const st = document.getElementById("filterStatus").value;
+  const rows = tests.filter(function (t) {
+    if (mod && t.module !== mod) return false;
+    if (cat && t.category !== cat) return false;
+    if (st && t.status !== st) return false;
+    if (q && (t.id + t.name + t.module).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  let html = "<table><tr><th>ID</th><th>Module</th><th>Category</th><th>Test</th><th>Status</th><th>Executed</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Not tested</th><th>Evidence</th><th>Details</th></tr>";
+  rows.forEach(function (t) {
+    html += "<tr><td>" + t.id + "</td><td>" + t.module + "</td><td>" + t.category + "</td><td>" + t.name + "</td><td>" + t.status + "</td><td>" + t.executed + "</td><td>" + t.passed + "</td><td>" + t.failed + "</td><td>" + t.blocked + "</td><td>" + t.notTested + "</td><td>" + t.evidence + "</td><td><button class='ghost' data-id='" + t.id + "'>View</button></td></tr>";
+    html += '<tr class="detail" id="detail-' + t.id + '"><td colspan="12"><div class="detail">' + t.id + " — " + t.name + (t.error ? String(t.error) : "No errors recorded.") + "</div></td></tr>";
+    html += "</tr>";
+  });
+  html += "</table>";
+  document.getElementById("testTable").innerHTML = html;
+  document.querySelectorAll("#testTable button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      const id = b.getAttribute("data-id");
+      const row = document.getElementById("detail-" + id);
+      if (row) { row.style.display = row.style.display === "block" ? "none" : "block"; }
+    });
+  });
+}
+
+document.getElementById("btnReset").addEventListener("click", function () {
+  document.getElementById("filterText").value = "";
+  document.getElementById("filterModule").value = "";
+  document.getElementById("filterCategory").value = "";
+  document.getElementById("filterStatus").value = "";
+  renderTable();
+});
+
+document.getElementById("filterText").addEventListener("input", renderTable);
+document.getElementById("filterModule").addEventListener("change", renderTable);
+document.getElementById("filterCategory").addEventListener("change", renderTable);
+document.getElementById("filterStatus").addEventListener("change", renderTable);
+
+renderCards();
+renderModules();
+renderTable();
+</script>
+</body>
+</html>

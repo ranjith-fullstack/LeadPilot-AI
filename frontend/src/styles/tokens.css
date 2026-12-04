@@ -1,0 +1,292 @@
+/* ============================================================
+   LeadPilot AI — Design Tokens
+   A single source of truth for color, type, spacing, radius,
+   elevation and motion. Components must use semantic tokens.
+   ============================================================ */
+
+:root {
+  /* ---------- Typography families ---------- */
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui,
+    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', 'Segoe UI Variable Display', 'Segoe UI',
+    system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas,
+    'Liberation Mono', monospace;
+
+  /* ---------- Type scale ---------- */
+  --text-display: 2.5rem; /* 40px */
+  --text-page: 1.75rem; /* 28px */
+  --text-section: 1.125rem; /* 18px */
+  --text-card: 1rem; /* 16px */
+  --text-body: 0.9375rem; /* 15px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-caption: 0.75rem; /* 12px */
+  --text-label: 0.8125rem; /* 13px */
+  --text-table: 0.875rem; /* 14px */
+  --text-micro: 0.6875rem; /* 11px */
+
+  /* ---------- Weights & line heights ---------- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+  --radius-full: 999px;
+
+  /* ---------- Brand palette ---------- */
+  --brand-50: #eef0ff;
+  --brand-100: #e1e4ff;
+  --brand-200: #c7ccff;
+  --brand-300: #a6adff;
+  --brand-400: #828bfb;
+  --brand-500: #5b64f2;
+  --brand-600: #4a54e8;
+  --brand-700: #3b44d0;
+  --brand-800: #2f37a6;
+  --brand-900: #232875;
+
+  --accent-300: #ffd98a;
+  --accent-400: #fbc65e;
+  --accent-500: #f6b545;
+  --accent-600: #dd9a25;
+
+  --teal-300: #7fe3da;
+  --teal-400: #3ecfc4;
+  --teal-500: #0ea5a0;
+  --teal-600: #0b8f8a;
+
+  --ink-950: #06090f;
+  --ink-900: #0b1120;
+  --ink-800: #141c2e;
+  --ink-700: #1d2740;
+
+  /* ---------- Semantic — light theme ---------- */
+  color-scheme: light;
+
+  --color-bg: #f5f6fa;
+  --color-bg-subtle: #eef0f5;
+  --color-bg-glow: rgba(91, 100, 242, 0.09);
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #f6f7fb;
+  --color-surface-selected: #eef0ff;
+  --color-surface-inverse: #101828;
+
+  --color-text: #121826;
+  --color-text-secondary: #4e5a70;
+  --color-text-muted: #737e93;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #e3e6ee;
+  --color-border-strong: #cdd3e0;
+  --color-divider: #edeff5;
+
+  --color-primary: #4a54e8;
+  --color-primary-hover: #3b44d0;
+  --color-primary-active: #3139b7;
+  --color-primary-contrast: #ffffff;
+  --color-primary-soft: #eef0ff;
+  --color-primary-soft-text: #3a43c6;
+  --color-secondary: #0b8f8a;
+  --color-secondary-hover: #097874;
+  --color-secondary-soft: #e5f7f4;
+
+  --color-success: #0e8a63;
+  --color-success-soft: #e7f7f0;
+  --color-success-border: #b9e7d5;
+  --color-success-text: #0a6b4c;
+
+  --color-warning: #b25e09;
+  --color-warning-soft: #fff5e5;
+  --color-warning-border: #f4d9a8;
+  --color-warning-text: #8f4a05;
+
+  --color-danger: #d92d3f;
+  --color-danger-hover: #bd2233;
+  --color-danger-soft: #fdecee;
+  --color-danger-border: #f5c3c9;
+  --color-danger-text: #b01f30;
+
+  --color-info: #2264d1;
+  --color-info-soft: #edf4fe;
+  --color-info-border: #c5dbfa;
+  --color-info-text: #1a51ac;
+
+  --color-focus-ring: #6d77ff;
+  --color-focus-soft: rgba(74, 84, 232, 0.18);
+  --color-overlay: rgba(9, 14, 26, 0.5);
+
+  --color-sidebar: #0b1120;
+  --color-sidebar-elevated: #141c2e;
+  --color-sidebar-text: #e7eaf3;
+  --color-sidebar-muted: #9aa4b8;
+  --color-sidebar-border: rgba(255, 255, 255, 0.08);
+  --color-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --color-sidebar-active: rgba(91, 100, 242, 0.2);
+  --color-sidebar-active-text: #ffffff;
+  --color-sidebar-accent: #f6b545;
+
+  --color-topbar: rgba(245, 246, 250, 0.82);
+  --color-grid-line: #edf0f5;
+  --color-chart-1: #5b64f2;
+  --color-chart-2: #0ea5a0;
+  --color-chart-3: #f6b545;
+  --color-chart-4: #828bfb;
+  --color-chart-5: #c7ccd8;
+
+  /* ---------- Elevation ---------- */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 14px -2px rgba(16, 24, 40, 0.09), 0 2px 4px -2px rgba(16, 24, 40, 0.05);
+  --shadow-lg: 0 14px 36px -10px rgba(16, 24, 40, 0.18), 0 4px 10px -4px rgba(16, 24, 40, 0.08);
+  --shadow-xl: 0 28px 64px -16px rgba(16, 24, 40, 0.28);
+  --shadow-focus: 0 0 0 4px var(--color-focus-soft);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 320ms;
+
+  /* ---------- Layering ---------- */
+  --z-base: 0;
+  --z-topbar: 20;
+  --z-sidebar: 30;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+
+  /* ---------- Layout ---------- */
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 76px;
+  --topbar-h: 64px;
+  --content-max: 1480px;
+  --page-pad-x: 2rem;
+  --page-pad-y: 1.75rem;
+}
+
+/* ---------- Semantic — dark theme ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #080b12;
+  --color-bg-subtle: #0c111c;
+  --color-bg-glow: rgba(91, 100, 242, 0.14);
+  --color-surface: #10161f;
+  --color-surface-elevated: #151c27;
+  --color-surface-hover: #182130;
+  --color-surface-selected: rgba(124, 134, 255, 0.13);
+  --color-surface-inverse: #eef1f7;
+
+  --color-text: #eef1f7;
+  --color-text-secondary: #a6b0c2;
+  --color-text-muted: #8490a4;
+  --color-text-inverse: #0a0e16;
+
+  --color-border: #232c3b;
+  --color-border-strong: #354154;
+  --color-divider: #1a2230;
+
+  --color-primary: #7c86ff;
+  --color-primary-hover: #9199ff;
+  --color-primary-active: #6b75f0;
+  --color-primary-contrast: #090d16;
+  --color-primary-soft: rgba(124, 134, 255, 0.14);
+  --color-primary-soft-text: #b3b9ff;
+  --color-secondary: #35c9c1;
+  --color-secondary-hover: #5ad8d1;
+  --color-secondary-soft: rgba(53, 201, 193, 0.13);
+
+  --color-success: #34d399;
+  --color-success-soft: rgba(52, 211, 153, 0.12);
+  --color-success-border: rgba(52, 211, 153, 0.28);
+  --color-success-text: #6ee7b7;
+
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.12);
+  --color-warning-border: rgba(251, 191, 36, 0.28);
+  --color-warning-text: #fcd34d;
+
+  --color-danger: #f87171;
+  --color-danger-hover: #fca5a5;
+  --color-danger-soft: rgba(248, 113, 113, 0.12);
+  --color-danger-border: rgba(248, 113, 113, 0.3);
+  --color-danger-text: #fca5a5;
+
+  --color-info: #60a5fa;
+  --color-info-soft: rgba(96, 165, 250, 0.12);
+  --color-info-border: rgba(96, 165, 250, 0.28);
+  --color-info-text: #93c5fd;
+
+  --color-focus-ring: #8b94ff;
+  --color-focus-soft: rgba(124, 134, 255, 0.24);
+  --color-overlay: rgba(3, 6, 12, 0.66);
+
+  --color-sidebar: #070b12;
+  --color-sidebar-elevated: #101724;
+  --color-sidebar-text: #e9edf5;
+  --color-sidebar-muted: #98a2b5;
+  --color-sidebar-border: rgba(255, 255, 255, 0.07);
+  --color-sidebar-hover: rgba(255, 255, 255, 0.055);
+  --color-sidebar-active: rgba(124, 134, 255, 0.17);
+
+  --color-topbar: rgba(8, 11, 18, 0.82);
+  --color-grid-line: #1b2432;
+  --color-chart-1: #818cf8;
+  --color-chart-2: #35c9c1;
+  --color-chart-3: #fbbf24;
+  --color-chart-4: #a5b4fc;
+  --color-chart-5: #3b4759;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 40px -10px rgba(0, 0, 0, 0.6), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 30px 70px -16px rgba(0, 0, 0, 0.72);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-pad-x: 1.5rem;
+    --page-pad-y: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-pad-x: 1rem;
+    --page-pad-y: 1.25rem;
+    --text-display: 2.125rem;
+    --text-page: 1.5rem;
+  }
+}
